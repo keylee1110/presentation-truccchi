@@ -1,0 +1,26 @@
+<svg class="next-studio" viewBox="0 0 1122 1402" width="1122" height="1402" role="img" aria-label="Four hands arranging a miniature L’Oréal livestream studio and its offers.">
+  <defs>
+    <image id="studio-art" href="/img/review/section-6-updated.webp" width="1122" height="1402"/>
+    <!-- Each moving region meets the fixed image along its shear axis.
+         The other edges run through transparent pixels, clear of the props. -->
+    <clipPath id="studio-serum"><path d="M0 0H490V295H0Z"/></clipPath>
+    <clipPath id="studio-voucher"><path d="M550 0H1122V267H550Z"/></clipPath>
+    <clipPath id="studio-backdrop"><path d="M852 325H1122V670L1010 572 952 550 852 528Z"/></clipPath>
+    <clipPath id="studio-light"><path d="M0 805H164V1010L80 1150 40 1250H0Z"/></clipPath>
+    <clipPath id="studio-fixed">
+      <path clip-rule="evenodd" d="M0 0H1122V1402H0Z M0 0H490V294H0Z M550 0H1122V266H550Z M853 325H1122V670L1010 572 952 550 853 528Z M0 805H163V1010L80 1150 40 1250H0Z"/>
+    </clipPath>
+  </defs>
+  <!-- Soft cast shadows sit beneath the fixed art and swing with each arm, so the arms read as floating above the set. -->
+  <g class="studio-shadows" aria-hidden="true" transform="translate(12 18)">
+    <g class="studio-arm studio-shadow arm-serum"><use href="#studio-art" clip-path="url(#studio-serum)"/></g>
+    <g class="studio-arm studio-shadow arm-voucher"><use href="#studio-art" clip-path="url(#studio-voucher)"/></g>
+    <g class="studio-arm studio-shadow arm-backdrop"><use href="#studio-art" clip-path="url(#studio-backdrop)"/></g>
+    <g class="studio-arm studio-shadow arm-light"><use href="#studio-art" clip-path="url(#studio-light)"/></g>
+  </g>
+  <use href="#studio-art" clip-path="url(#studio-fixed)"/>
+  <g class="studio-arm arm-serum"><use href="#studio-art" clip-path="url(#studio-serum)"/></g>
+  <g class="studio-arm arm-voucher"><use href="#studio-art" clip-path="url(#studio-voucher)"/></g>
+  <g class="studio-arm arm-backdrop"><use href="#studio-art" clip-path="url(#studio-backdrop)"/></g>
+  <g class="studio-arm arm-light"><use href="#studio-art" clip-path="url(#studio-light)"/></g>
+</svg>

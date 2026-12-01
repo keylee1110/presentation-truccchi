@@ -1,0 +1,30 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #efede8;
+  --ink: #111111;
+  --accent: #ff4d1a;
+  --muted: #6e6a63;
+  --hairline: #1111111f;
+  --section-alt: rgb(230, 227, 220);
+  --lime: rgb(207, 243, 94);
+  --pink: rgb(244, 185, 196);
+  --blue: #2140e8;
+  --green: #0f6b4c;
+  --yellow: rgb(255, 226, 122);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-geist), sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
