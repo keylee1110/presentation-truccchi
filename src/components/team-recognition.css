@@ -71,9 +71,9 @@
 }
 .team-recognition .loreal-float { position: absolute; top: var(--photo-top); left: var(--photo-left); width: var(--photo-width); }
 .team-recognition .loreal-float img { width: 100%; height: auto; }
-.team-recognition .loreal-studio-close { --photo-top: 0%; --photo-left: 8%; --photo-width: 26%; --float-y: 23px; --float-duration: 8s; }
-.team-recognition .loreal-studio-wide { --photo-top: 12%; --photo-left: 64%; --photo-width: 28%; --float-y: -24px; --float-duration: 9s; }
-.team-recognition .loreal-brand { --photo-top: 55%; --photo-left: 20%; --photo-width: 30%; --float-y: 19px; --float-duration: 8.5s; }
+.team-recognition .loreal-studio-close { --photo-top: 0%; --photo-left: 8%; --photo-width: 26%; --float-radius: 8px; --float-duration: 8s; --float-phase: -1s; }
+.team-recognition .loreal-studio-wide { --photo-top: 12%; --photo-left: 64%; --photo-width: 28%; --float-radius: 9px; --float-duration: 9s; --float-phase: -4s; }
+.team-recognition .loreal-brand { --photo-top: 55%; --photo-left: 20%; --photo-width: 30%; --float-radius: 7px; --float-duration: 8.5s; --float-phase: -6s; }
 .team-recognition .loreal-outro {
     position: absolute;
     inset: 43% 0 auto;
@@ -87,7 +87,7 @@
 .team-recognition .loreal-outro span { display: block; }
 
 .team-recognition .loreal-float img {
-    animation: loreal-float var(--float-duration) ease-in-out infinite;
+    animation: loreal-float var(--float-duration) linear var(--float-phase) infinite;
     animation-play-state: paused;
 }
 .team-recognition .loreal-float[data-floating] img { animation-play-state: running; will-change: transform; }
@@ -99,8 +99,9 @@
 }
 
 @keyframes loreal-float {
-    0%, 100% { transform: translate3d(0, 0, 0); }
-    50% { transform: translate3d(0, var(--float-y), 0); }
+    /* The opposite rotations keep the photo level throughout its orbit. */
+    from { transform: rotate(0turn) translateX(var(--float-radius)) rotate(0turn); }
+    to { transform: rotate(1turn) translateX(var(--float-radius)) rotate(-1turn); }
 }
 
 
@@ -112,5 +113,5 @@
 .team-recognition .loreal-studio-wide { grid-column: 9 / 13; grid-row: 2 / 5; }
 .team-recognition .loreal-outro { position: relative; inset: auto; grid-column: 1 / -1; grid-row: 3; }
 .team-recognition .loreal-brand { grid-column: 3 / 8; grid-row: 4 / 6; }
-.team-recognition .loreal-float img { --float-y: 13px; }
+.team-recognition .loreal-float img { --float-radius: 5px; }
 }
