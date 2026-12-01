@@ -39,6 +39,8 @@
 
 .team-recognition[data-reveal-ready] [data-loreal-reveal]:not([data-revealed]):not(:focus-within) {
     opacity: 0;
+}
+.team-recognition[data-reveal-ready] [data-loreal-reveal]:not(.loreal-float):not([data-revealed]):not(:focus-within) {
     transform: translate3d(0, var(--loreal-reveal-offset, 24px), 0);
 }
 
@@ -88,7 +90,13 @@
     animation: loreal-float var(--float-duration) ease-in-out infinite;
     animation-play-state: paused;
 }
-.team-recognition .loreal-float[data-floating] img { animation-play-state: running; }
+.team-recognition .loreal-float[data-floating] img { animation-play-state: running; will-change: transform; }
+/* Fade the wrapper; keep continuous movement on its image in one transform layer. */
+.team-recognition[data-reveal-ready] .loreal-float[data-loreal-reveal] { transition-property: opacity; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .team-recognition .loreal-float img { animation: none !important; will-change: auto; }
+  .team-recognition[data-reveal-ready] [data-loreal-reveal] { transition: none; transform: none !important; }
+}
 
 @keyframes loreal-float {
     0%, 100% { transform: translate3d(0, 0, 0); }

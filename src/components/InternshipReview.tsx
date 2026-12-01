@@ -26,18 +26,41 @@ export default function InternshipReview() {
   useEffect(() => {
     const element = review.current;
     if (!element) return;
+    let previousWidth = 0;
     const observer = new ResizeObserver(([entry]) => {
+      if (entry.contentRect.width === previousWidth) return;
+      previousWidth = entry.contentRect.width;
       element.style.setProperty("--slide-scale", String(entry.contentRect.width / 1600));
     });
     observer.observe(element);
 
     const studio = element.querySelector(".next-studio");
-    const studioObserver = new IntersectionObserver(([entry]) => {
-      entry.target.classList.toggle("in-view", entry.isIntersecting);
-    });
-    if (studio) studioObserver.observe(studio);
-
+    const phone = element.querySelector<HTMLVideoElement>(".overview-phone-video");
     const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let studioVisible = false;
+    let phoneVisible = false;
+    let disposed = false;
+    const syncMedia = () => {
+      const canAnimate = !document.hidden && !motionPreference.matches;
+      studio?.classList.toggle("in-view", studioVisible && canAnimate);
+      if (!phone) return;
+      if (phoneVisible && canAnimate) {
+        void phone.play().then(() => {
+          if (disposed || !phoneVisible || document.hidden || motionPreference.matches) phone.pause();
+        }).catch(() => {});
+      } else phone.pause();
+    };
+    // Observe the fixed wrapper so movement inside it cannot toggle visibility.
+    const mediaObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.target === studio) studioVisible = entry.isIntersecting;
+        else phoneVisible = entry.isIntersecting;
+      });
+      syncMedia();
+    });
+    if (studio) mediaObserver.observe(studio);
+    if (phone?.parentElement?.parentElement) mediaObserver.observe(phone.parentElement.parentElement);
+    document.addEventListener("visibilitychange", syncMedia);
     const revealObserver = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
@@ -69,13 +92,17 @@ export default function InternshipReview() {
 
     const syncMotionPreference = () => {
       element.classList.toggle("review-motion", !motionPreference.matches);
+      syncMedia();
     };
     syncMotionPreference();
     motionPreference.addEventListener("change", syncMotionPreference);
 
     return () => {
       observer.disconnect();
-      studioObserver.disconnect();
+      disposed = true;
+      mediaObserver.disconnect();
+      phone?.pause();
+      document.removeEventListener("visibilitychange", syncMedia);
       revealObserver.disconnect();
       motionPreference.removeEventListener("change", syncMotionPreference);
     };

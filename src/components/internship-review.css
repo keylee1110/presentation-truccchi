@@ -65,16 +65,14 @@
 @media (prefers-reduced-motion: no-preference) {
   .studio-arm {
     animation: studio-gesture var(--arm-period) cubic-bezier(.45, 0, .55, 1) infinite alternate;
-    animation-play-state: paused; will-change: transform;
+    animation-play-state: paused;
   }
-  .studio-shadow { animation-name: studio-gesture, studio-shadow-breathe; animation-duration: var(--arm-period); animation-timing-function: cubic-bezier(.45, 0, .55, 1); animation-iteration-count: infinite; animation-direction: alternate; }
-  .next-studio.in-view .studio-arm { animation-play-state: running; }
+  .next-studio.in-view .studio-arm { animation-play-state: running; will-change: transform; }
+  /* Keep blurred shadows static rather than repainting them with every gesture. */
+  .next-studio .studio-shadow { animation: none; will-change: auto; }
   .arm-voucher, .arm-light { animation-direction: alternate-reverse; }
-  .studio-shadow.arm-voucher, .studio-shadow.arm-light { animation-direction: alternate-reverse; }
 }
 @keyframes studio-gesture { from { transform: none; } to { transform: var(--arm-tilt) var(--arm-reach); } }
-/* The shadow softens as the arm lifts toward the viewer, giving a parallax of depth. */
-@keyframes studio-shadow-breathe { from { opacity: .12; } to { opacity: .26; } }
 .alert-workflow {
   margin: 18px 0 12px;
   text-align: center;
@@ -95,8 +93,7 @@
 /* Motion stays on individual elements, preserving the artboard's scale. */
 .review-reveal {
   transition: opacity .8s ease var(--reveal-delay, 0ms),
-    translate .8s cubic-bezier(.22, 1, .36, 1) var(--reveal-delay, 0ms),
-    box-shadow .35s ease, filter .35s ease;
+    translate .8s cubic-bezier(.22, 1, .36, 1) var(--reveal-delay, 0ms);
 }
 .review-motion .review-reveal:not(.is-visible) { opacity: 0; translate: 0 28px; }
 .review-motion .review-reveal.is-visible { opacity: 1; translate: 0 0; }
@@ -106,10 +103,10 @@
   content: ''; position: absolute; inset: 0; border-radius: inherit;
   pointer-events: none; opacity: 0;
   background: linear-gradient(115deg, #ffffff45, #e8d6ff18 50%, #aee9f538);
+  box-shadow: 0 22px 48px #b0306a26, 0 4px 16px #3fc1db1c;
   transition: opacity .35s ease;
 }
 @media (hover: hover) and (pointer: fine) {
-  .review-card:hover { box-shadow: 0 22px 48px #b0306a26, 0 4px 16px #3fc1db1c !important; }
   .review-card:hover::after { opacity: 1; }
   .review-motion .review-card.is-visible:hover { translate: 0 -7px; transition-delay: 0ms; }
   .reference-artboard a:hover { translate: 0 -3px; box-shadow: 0 16px 32px #b0306a35 !important; }
