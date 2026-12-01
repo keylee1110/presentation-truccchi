@@ -1,12 +1,27 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import sections from "@/data/review-sections.json";
 import "./internship-review.css";
 
 /** Trusted, static artboard markup from the supplied local design export. */
 export default function InternshipReview() {
   const review = useRef<HTMLDivElement>(null);
+  const videoDialog = useRef<HTMLDialogElement>(null);
+  const videoTrigger = useRef<HTMLElement | null>(null);
+  const [videoOpen, setVideoOpen] = useState(false);
+
+  const closeVideo = () => {
+    setVideoOpen(false);
+    videoDialog.current?.close();
+  };
+
+  useEffect(() => {
+    if (!videoOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => { document.body.style.overflow = previousOverflow; };
+  }, [videoOpen]);
 
   useEffect(() => {
     const element = review.current;
@@ -67,7 +82,30 @@ export default function InternshipReview() {
   }, []);
 
   return (
-    <div ref={review} className="internship-review">
+    <div ref={review} className="internship-review" onClick={(event) => {
+      if (!(event.target instanceof Element)) return;
+      const trigger = event.target.closest<HTMLElement>("[data-open-walkthrough]");
+      if (!trigger) return;
+      videoTrigger.current = trigger;
+      setVideoOpen(true);
+      videoDialog.current?.showModal();
+    }}>
+      <dialog ref={videoDialog} className="walkthrough-dialog" aria-labelledby="walkthrough-title"
+        onCancel={(event) => { event.preventDefault(); closeVideo(); }}
+        onClose={() => { setVideoOpen(false); videoTrigger.current?.focus(); }}
+        onClick={(event) => { if (event.target === event.currentTarget) closeVideo(); }}>
+        <div className="walkthrough-panel">
+          <header className="walkthrough-header">
+            <h2 id="walkthrough-title">See how it works</h2>
+            <button type="button" onClick={closeVideo} className="walkthrough-close" aria-label="Close video">×</button>
+          </header>
+          {videoOpen && <iframe className="walkthrough-player"
+            src="https://www.youtube-nocookie.com/embed/u7ZhWZ0yJIQ?autoplay=1&rel=0&playsinline=1"
+            title="Product performance tracker walkthrough"
+            allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+            referrerPolicy="strict-origin-when-cross-origin" allowFullScreen />}
+        </div>
+      </dialog>
       {sections.map((section) => (
         <section key={section.id} id={section.id} aria-label={section.title} className={`reference-section reference-${section.id}`}>
           <div className="reference-frame" dangerouslySetInnerHTML={{ __html: section.html }} />

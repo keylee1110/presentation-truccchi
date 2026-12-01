@@ -167,3 +167,12 @@
   .reference-built .reference-artboard > div[style*='height: 330px'] > div { min-height: 90px; padding: 20px !important; }
   .reference-next .reference-artboard > div:last-child { margin-top: 28px; padding: 22px !important; }
 }
+
+/* Native dialog keeps the player above scaled artboards and traps keyboard focus. */
+.walkthrough-dialog { position: fixed; inset: 0; margin: auto; width: min(1100px, calc(100vw - 32px)); max-width: none; max-height: 92dvh; padding: 0; border: 1px solid #ffffff30; border-radius: 20px; background: #17121d; color: #fff; overflow: auto; box-shadow: 0 30px 100px #0008; }
+.walkthrough-dialog::backdrop { background: #100a19d9; backdrop-filter: blur(8px); }
+.walkthrough-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 20px; }
+.walkthrough-header h2 { margin: 0; font-size: 18px; font-weight: 700; }
+.walkthrough-close { display: grid; place-items: center; width: 44px; height: 44px; flex-shrink: 0; border: 1px solid #ffffff40; border-radius: 50%; background: #ffffff12; color: white; font-size: 30px; line-height: 1; cursor: pointer; }
+.walkthrough-close:focus-visible, [data-open-walkthrough]:focus-visible { outline: 3px solid #4fc1db; outline-offset: 4px; }
+.walkthrough-player { display: block; width: 100%; aspect-ratio: 16 / 9; max-height: calc(92dvh - 80px); border: 0; background: #000; }
