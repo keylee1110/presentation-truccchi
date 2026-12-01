@@ -39,7 +39,13 @@
 .reference-artboard a { transition: filter .2s; }
 .reference-artboard a:hover { filter: brightness(1.12); }
 .reference-artboard a:focus-visible { outline: 3px solid #1f7f9c; outline-offset: 5px; }
-.overview-phone { position: absolute; right: 0; bottom: 0; width: 800px; height: 900px; object-fit: contain; pointer-events: none; }
+.overview-phone { position: absolute; right: 0; bottom: 0; width: 800px; height: 900px; pointer-events: none; }
+.overview-phone-art { display: block; width: 100%; height: 100%; }
+.overview-phone-screen { position: absolute; inset: 0; width: 1200px; height: 1350px; transform: scale(0.666666667); transform-origin: top left; }
+.overview-phone-video { position: absolute; left: 0; top: 0; width: 576px; height: 1024px; object-fit: cover; border-radius: 48px; transform-origin: top left; transform: matrix3d(0.525222665969,0.0100047148132,0,-7.17127054311e-05,-0.326592074062,0.745177683952,0,-9.82774835972e-05,0,0,1,0,660,139,0,1); }
+/* Keep the original shopping overlays, camera island and hand above the moving screen. */
+.overview-phone-foreground { position: absolute; inset: 0; width: 1200px; height: 1350px; clip-path: path("M 600 128 L 785 138 L 774 184 L 592 177 Z M 790 164 Q 778 164 775 177 L 773 185 Q 772 196 785 198 L 851 202 Q 866 202 869 188 L 871 180 Q 871 168 857 167 Z M 391 844 Q 373 842 366 862 L 334 970 Q 326 991 348 998 L 755 1054 Q 778 1058 785 1036 L 823 917 Q 829 896 805 891 Z M 312 1000 L 795 1053 L 795 1155 L 301 1118 Z M 844 722 C 803 726 805 779 806 829 L 790 882 L 877 907 L 928 771 Z"); }
+
 .gap-dashboard { position: absolute; right: 100%; top: 50%; width: 670px; max-width: none; height: auto; transform: translateY(-50%); }
 .next-studio {
   position: absolute; right: 88px; top: 48px; width: 508px; height: auto;
@@ -77,6 +83,13 @@
   font-size: 32px;
   font-weight: 700;
   line-height: 1.25;
+}
+
+/* Reserve the full diagram height before the workflow and summary cards. */
+@media (min-width: 768px) {
+  .reference-built .reference-frame { height: calc(1080px * var(--slide-scale, 1)); }
+  .reference-built .reference-artboard { height: 1080px !important; }
+  .reference-built .reference-artboard > * { flex-shrink: 0; }
 }
 
 /* Motion stays on individual elements, preserving the artboard's scale. */
