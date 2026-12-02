@@ -36,9 +36,9 @@
   content: ''; display: block; height: 180px;
   background: linear-gradient(to bottom, #05040a 0%, #0a0810 8%, #231a2c 24%, #5b4a62 42%, #a89aa8 60%, #dcd2d8 78%, #f6eff3 92%, #fcf6f9 100%);
 }
-.reference-artboard a { transition: filter .2s; }
-.reference-artboard a:hover { filter: brightness(1.12); }
-.reference-artboard a:focus-visible { outline: 3px solid #1f7f9c; outline-offset: 5px; }
+.reference-artboard a:not(.walkthrough-trigger) { transition: filter .2s; }
+.reference-artboard a:not(.walkthrough-trigger):hover { filter: brightness(1.12); }
+.reference-artboard a:not(.walkthrough-trigger):focus-visible { outline: 3px solid #1f7f9c; outline-offset: 5px; }
 .overview-phone { position: absolute; right: 0; bottom: 0; width: 800px; height: 900px; pointer-events: none; }
 .overview-phone-art { display: block; width: 100%; height: 100%; }
 .overview-phone-screen { position: absolute; inset: 0; width: 1200px; height: 1350px; transform: scale(0.666666667); transform-origin: top left; }
@@ -48,7 +48,7 @@
 
 .gap-dashboard { position: absolute; right: 100%; top: 50%; width: 670px; max-width: none; height: auto; transform: translateY(-50%); }
 .next-studio {
-  position: absolute; right: 88px; top: 48px; width: 508px; height: auto;
+  position: absolute; right: 64px; top: 112px; width: 368px; height: auto;
   /* Feather the three canvas edges where the forearms enter the composition. */
   mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent),
     linear-gradient(to bottom, transparent, #000 6%);
@@ -83,11 +83,14 @@
   line-height: 1.25;
 }
 
-/* Reserve the full diagram height before the workflow and summary cards. */
+/* Keep the reference rows at their intended height. */
 @media (min-width: 768px) {
-  .reference-built .reference-frame { height: calc(1080px * var(--slide-scale, 1)); }
-  .reference-built .reference-artboard { height: 1080px !important; }
+  .reference-built .reference-frame { height: calc(900px * var(--slide-scale, 1)); }
+  .reference-built .reference-artboard { height: 900px !important; }
   .reference-built .reference-artboard > * { flex-shrink: 0; }
+  .reference-results .reference-frame { height: calc(1000px * var(--slide-scale, 1)); }
+  .reference-results .reference-artboard { height: 1000px !important; }
+  .reference-results .reference-artboard > * { flex-shrink: 0; }
 }
 
 /* Motion stays on individual elements, preserving the artboard's scale. */
@@ -109,15 +112,15 @@
 @media (hover: hover) and (pointer: fine) {
   .review-card:hover::after { opacity: 1; }
   .review-motion .review-card.is-visible:hover { translate: 0 -7px; transition-delay: 0ms; }
-  .reference-artboard a:hover { translate: 0 -3px; box-shadow: 0 16px 32px #b0306a35 !important; }
+  .reference-artboard a:not(.walkthrough-trigger):hover { translate: 0 -3px; box-shadow: 0 16px 32px #b0306a35 !important; }
 }
-.reference-artboard a { transition: filter .25s, translate .3s, box-shadow .3s; }
-.reference-artboard a:active { scale: .97; }
+.reference-artboard a:not(.walkthrough-trigger) { transition: filter .25s, translate .3s, box-shadow .3s; }
+.reference-artboard a:not(.walkthrough-trigger):active { scale: .97; }
 .review-motion .review-diagram path[stroke] { stroke-dasharray: 1800; stroke-dashoffset: 1800; }
 .review-motion .review-diagram.is-visible path[stroke] { animation: review-draw 2.2s cubic-bezier(.22, 1, .36, 1) forwards; }
 @keyframes review-draw { to { stroke-dashoffset: 0; } }
 @media (prefers-reduced-motion: reduce) {
-  .review-reveal, .review-card::after, .reference-artboard a { transition: none !important; }
+  .review-reveal, .review-card::after, .reference-artboard a:not(.walkthrough-trigger) { transition: none !important; }
 }
 
 @media (max-width: 767px) {
@@ -174,7 +177,7 @@
 .walkthrough-close:focus-visible, [data-open-walkthrough]:focus-visible { outline: 3px solid #4fc1db; outline-offset: 4px; }
 .walkthrough-player { display: block; width: 100%; aspect-ratio: 16 / 9; max-height: calc(92dvh - 80px); border: 0; background: #000; }
 
-.walkthrough-trigger { position: absolute; top: 36px; right: 72px; isolation: isolate; transition: transform .25s ease; }
+.walkthrough-trigger { position: absolute; z-index: 2; top: 36px; right: 72px; isolation: isolate; transition: transform .25s ease; }
 .walkthrough-trigger::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: linear-gradient(110deg, #703873, #28667e); opacity: 0; transition: opacity .25s ease; }
 .walkthrough-trigger > span:first-child { transition: transform .25s ease; }
 @media (hover: hover) and (pointer: fine) {
@@ -188,4 +191,24 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .walkthrough-trigger, .walkthrough-trigger::before, .walkthrough-trigger > span:first-child { transition: none; }
+}
+
+@media (max-width: 767px) {
+  #next .reference-artboard > .next-learnings,
+  #next .reference-artboard > .next-closing { padding: 22px !important; margin-top: 24px; }
+  #next .next-closing > span[aria-hidden] { display: none !important; }
+  #next .next-closing > span:not([aria-hidden]) { position: static !important; align-self: center; margin-bottom: 12px; }
+}
+
+.experience-equation { display: grid; grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr) 44px minmax(0, 1fr); align-items: center; gap: 8px; }
+.experience-equation > div { min-width: 0; }
+.experience-operator { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #fff; color: #a98be0; box-shadow: 0 6px 17px #6e3c6e33; }
+.experience-operator svg { display: block; }
+@media (max-width: 767px) {
+  .experience-equation { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .experience-operator { justify-self: center; }
+}
+
+@media (max-width: 767px) {
+  #next .reference-artboard > .next-studio { display: block !important; margin-block: 28px 8px; }
 }
