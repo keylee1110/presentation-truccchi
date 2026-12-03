@@ -37,17 +37,25 @@ export default function InternshipReview() {
   useEffect(() => {
     const element = review.current;
     if (!element) return;
+    const phoneArt = element.querySelector<HTMLElement>(".overview-phone");
     let previousWidth = 0;
-    const observer = new ResizeObserver(([entry]) => {
-      if (entry.contentRect.width === previousWidth) return;
-      previousWidth = entry.contentRect.width;
-      element.style.setProperty("--slide-scale", String(entry.contentRect.width / 1600));
+    const observer = new ResizeObserver((entries) => {
+      for (const { target, contentRect } of entries) {
+        if (target === phoneArt) {
+          phoneArt.style.setProperty("--phone-scale", String(contentRect.width / 1472));
+        } else if (contentRect.width !== previousWidth) {
+          previousWidth = contentRect.width;
+          element.style.setProperty("--slide-scale", String(contentRect.width / 1600));
+        }
+      }
     });
     observer.observe(element);
+    if (phoneArt) observer.observe(phoneArt);
 
     const studio = element.querySelector(".next-studio");
     const dashboardConnectors = element.querySelector(".dashboard-connectors");
     const phone = element.querySelector<HTMLVideoElement>(".overview-phone-video");
+    if (phone) phone.muted = true;
     const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
     let studioVisible = false;
     let dashboardVisible = false;
@@ -61,6 +69,7 @@ export default function InternshipReview() {
       if (phoneVisible && canAnimate) {
         void phone.play().then(() => {
           if (disposed || !phoneVisible || document.hidden || motionPreference.matches) phone.pause();
+          else phone.setAttribute("data-has-frame", "");
         }).catch(() => {});
       } else phone.pause();
     };
@@ -75,7 +84,7 @@ export default function InternshipReview() {
     });
     if (studio) mediaObserver.observe(studio);
     if (dashboardConnectors) mediaObserver.observe(dashboardConnectors);
-    if (phone?.parentElement?.parentElement) mediaObserver.observe(phone.parentElement.parentElement);
+    if (phoneArt) mediaObserver.observe(phoneArt);
     document.addEventListener("visibilitychange", syncMedia);
     const revealObserver = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {

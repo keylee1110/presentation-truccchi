@@ -92,7 +92,6 @@
   }
   .reference-overview .overview-campaign-types > div:last-child { grid-column: 1 / -1; }
   .reference-overview .overview-roles { gap: 18px !important; }
-  .reference-overview .overview-reference-phone { object-fit: contain; }
 
   .reference-gap .reference-artboard { gap: 22px; }
   .reference-gap .reference-artboard > h2,
