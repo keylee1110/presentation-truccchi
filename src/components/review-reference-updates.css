@@ -22,6 +22,11 @@
 }
 
 .opportunity-schedule { color: inherit; text-align: center; }
+.opportunity-schedule-button:focus-visible { outline: 3px solid #1f7f9c; outline-offset: 4px; }
+
+@media (min-width: 768px) {
+  .reference-results .opportunity-schedule-button { right: 64px; }
+}
 
 /* Let the closing banner's shadow fade across the shared cream seam. */
 .reference-results { z-index: 1; }
@@ -83,6 +88,7 @@
   }
   .reference-gap .dashboard-source { font-size: 13px !important; line-height: 1.6; }
 
+  .reference-results .opportunity-schedule-button { align-self: flex-end; margin-top: 12px; }
   #results .opportunity-panels,
   #results .opportunity-inputs,
   #results .opportunity-case-flow { flex-direction: column; align-items: stretch !important; }
