@@ -75,6 +75,13 @@
 @keyframes studio-gesture { from { transform: none; } to { transform: var(--arm-tilt) var(--arm-reach); } }
 .alert-workflow {
   margin: 18px 0 12px;
+  box-sizing: border-box;
+  padding: 18px 24px;
+  border: 2px solid transparent;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #fff4fa, #f4f0fc 55%, #e5f6fb) padding-box,
+    linear-gradient(135deg, #e86fa3, #a98be0, #3fc1db) border-box;
+  box-shadow: 0 10px 28px #b0306a12;
   text-align: center;
   text-wrap: balance;
   color: #7a3f78;

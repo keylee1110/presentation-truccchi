@@ -1,0 +1,36 @@
+.hero-print-poster { display: none; }
+
+@page { size: 1600px 1000px; margin: 0; }
+@media print {
+  *, *::before, *::after { animation: none !important; transition: none !important; print-color-adjust: exact !important; -webkit-print-color-adjust: exact !important; }
+  html, body { width: 1600px !important; margin: 0 !important; padding: 0 !important; overflow: visible !important; background: #fcf6f9; }
+  main { width: 1600px !important; }
+  .internship-review { --slide-scale: 1 !important; width: 1600px !important; overflow: visible !important; }
+  .internship-review::before, .recognition-transition, .walkthrough-dialog, nextjs-portal { display: none !important; }
+  header[data-framer-name="Hero"], .reference-section, .team-recognition {
+    width: 1600px !important; height: 1000px !important; min-height: 0 !important; margin: 0 !important;
+    break-inside: avoid !important; break-after: page !important; overflow: hidden !important;
+  }
+  .team-recognition { break-after: auto !important; }
+  .reference-frame { width: 1600px !important; height: 1000px !important; }
+  .reference-artboard { width: 1600px !important; transform: none !important; }
+  .reference-built .reference-artboard { height: 900px !important; }
+  .reference-results .reference-artboard { height: 1000px !important; }
+  .review-reveal, .team-recognition [data-loreal-reveal] { opacity: 1 !important; translate: none !important; }
+  .team-recognition [data-loreal-reveal] { transform: none !important; }
+  .studio-arm, .loreal-float img { transform: none !important; will-change: auto !important; }
+  .review-diagram path[stroke] { stroke-dashoffset: 0 !important; }
+  .review-card::after, .studio-shadow { display: none !important; }
+  .overview-phone-screen { display: none !important; }
+  .reference-artboard .walkthrough-trigger { position: absolute !important; margin: 0 !important; }
+  header[data-framer-name="Hero"] canvas { display: none !important; }
+  .hero-print-poster { display: block !important; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+  .team-recognition.loreal-section { padding: 60px 80px !important; border: 0 !important; }
+  .team-recognition .loreal-container { width: 1440px !important; margin: 0 !important; }
+  .team-recognition .loreal-recognition-grid { display: block !important; height: 880px !important; aspect-ratio: auto !important; }
+  .team-recognition .loreal-float { position: absolute !important; width: 300px !important; top: 40px !important; }
+  .team-recognition .loreal-studio-close { left: 70px !important; }
+  .team-recognition .loreal-studio-wide { left: 570px !important; }
+  .team-recognition .loreal-brand { left: 1070px !important; }
+  .team-recognition .loreal-outro { position: absolute !important; inset: 570px 0 auto !important; font-size: 48px !important; }
+}

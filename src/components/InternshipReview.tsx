@@ -113,6 +113,7 @@ export default function InternshipReview() {
       if (!(event.target instanceof Element)) return;
       const trigger = event.target.closest<HTMLElement>("[data-open-walkthrough]");
       if (!trigger) return;
+      event.preventDefault();
       videoTrigger.current = trigger;
       setVideoOpen(true);
       videoDialog.current?.showModal();

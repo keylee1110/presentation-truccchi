@@ -307,6 +307,7 @@ function modelView(rx: number, ry: number, rz: number, dist: number) {
 export default function HeroRibbon() {
   const wrapRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const printPosterRef = useRef<HTMLImageElement>(null);
   const [fallback, setFallback] = useState(false);
 
   useEffect(() => {
@@ -730,10 +731,25 @@ export default function HeroRibbon() {
     };
     document.addEventListener("visibilitychange", onVis);
 
+    const preparePrint = () => {
+      const printPoster = printPosterRef.current;
+      if (!printPoster || dead) return;
+      // Capture a fresh WebGL frame in the same task, before its buffer is cleared.
+      const wasVisible = visible;
+      cancelAnimationFrame(rafId);
+      visible = true;
+      resize();
+      frame(performance.now());
+      printPoster.src = canvas.toDataURL("image/png");
+      visible = wasVisible;
+      if (!visible) { cancelAnimationFrame(rafId); rafId = 0; }
+    };
+    window.addEventListener("beforeprint", preparePrint);
     makeWordmark();
     rafId = requestAnimationFrame(frame);
 
     return () => {
+      window.removeEventListener("beforeprint", preparePrint);
       dead = true;
       poster.onload = null;
       video.pause();
@@ -757,6 +773,7 @@ export default function HeroRibbon() {
 
   return (
     <div ref={wrapRef} className="relative h-full w-full select-none" style={{ touchAction: "pan-y" }}>
+      <img ref={printPosterRef} className="hero-print-poster" alt="Livestreaming photo ribbon" />
       {fallback ? (
         <div className="absolute inset-0 flex items-center justify-center font-display font-bold leading-none tracking-[-0.03em] text-white" style={{ fontSize: "min(12vw, 180px)" }}>
           {WORDMARK}
