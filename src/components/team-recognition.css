@@ -16,7 +16,7 @@
   background: linear-gradient(to bottom, #fcf6f9 0%, #f6eff3 8%, #dcd2d8 22%, #a89aa8 40%, #5b4a62 58%, #231a2c 76%, #0a0810 92%, #080709 100%);
 }
 .team-recognition .loreal-heading { color: #fff; }
-@media (max-width: 767px) { .recognition-transition { height: 96px; } }
+@media screen and (max-width: 767px) { .recognition-transition { height: 96px; } }
 
 .team-recognition .loreal-container { width: min(1320px, 100% - clamp(36px, 9vw, 144px)); margin-inline: auto; }
 
@@ -91,54 +91,6 @@
     font-size: clamp(1.6rem, 3vw, 3.1rem);
 }
 .team-recognition .loreal-heading span { display: block; }
-.team-recognition .loreal-outro-cta {
-    position: relative;
-    isolation: isolate;
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
-    padding: 8px 20px 8px 8px;
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    border-radius: 999px;
-    background: #2B1F33;
-    color: #ffffff;
-    text-decoration: none;
-    font-family: inherit;
-    font-size: 15px;
-    font-weight: 700;
-    line-height: 1.2;
-    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.45);
-    transition: transform .25s ease;
-}
-.team-recognition .loreal-outro-cta::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    border-radius: inherit;
-    background: linear-gradient(110deg, #703873, #28667e);
-    opacity: 0;
-    transition: opacity .25s ease;
-}
-.team-recognition .loreal-outro-cta-icon {
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, #F06A9E, #A98BE0, #4FC1DB);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    transition: transform .25s ease;
-}
-@media (hover: hover) and (pointer: fine) {
-  .team-recognition .loreal-outro-cta:hover { transform: translateY(-3px); }
-  .team-recognition .loreal-outro-cta:hover::before { opacity: 1; }
-  .team-recognition .loreal-outro-cta:hover .loreal-outro-cta-icon { transform: scale(1.1); }
-}
-.team-recognition .loreal-outro-cta:active { transform: translateY(0) scale(.98); }
-.team-recognition .loreal-outro-cta:focus-visible { outline: 3px solid #4fc1db; outline-offset: 4px; }
-
 .team-recognition .loreal-float img {
     animation: loreal-float var(--float-duration) linear var(--float-phase) infinite;
     animation-play-state: paused;
@@ -149,9 +101,6 @@
 @media (prefers-reduced-motion: reduce) {
   .team-recognition .loreal-float img { animation: none !important; will-change: auto; }
   .team-recognition[data-reveal-ready] [data-loreal-reveal] { transition: none; transform: none !important; }
-  .team-recognition .loreal-outro-cta,
-  .team-recognition .loreal-outro-cta::before,
-  .team-recognition .loreal-outro-cta-icon { transition: none; }
 }
 
 @keyframes loreal-float {
@@ -162,7 +111,7 @@
 
 
 
-@media (max-width: 700px) {
+@media screen and (max-width: 700px) {
 .team-recognition .loreal-recognition-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 14px 0; aspect-ratio: auto; }
 .team-recognition .loreal-float { position: relative; inset: auto; width: auto; }
 .team-recognition .loreal-studio-close { grid-column: 2 / 6; grid-row: 1 / 3; }

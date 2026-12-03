@@ -2,8 +2,18 @@
 
 import { useEffect, useRef, useState } from "react";
 import sections from "@/data/review-sections.json";
+import appendix from "@/data/appendix-numbers.json";
+import TeamRecognition from "./TeamRecognition";
 import "./internship-review.css";
 import "./review-reference-updates.css";
+
+function ReferenceSection({ section }: { section: (typeof sections)[number] }) {
+  return (
+    <section id={section.id} aria-label={section.title} className={`reference-section reference-${section.id}`}>
+      <div className="reference-frame" dangerouslySetInnerHTML={{ __html: section.html }} />
+    </section>
+  );
+}
 
 /** Trusted, static artboard markup from the supplied local design export. */
 export default function InternshipReview() {
@@ -140,11 +150,9 @@ export default function InternshipReview() {
             referrerPolicy="strict-origin-when-cross-origin" allowFullScreen />}
         </div>
       </dialog>
-      {sections.map((section) => (
-        <section key={section.id} id={section.id} aria-label={section.title} className={`reference-section reference-${section.id}`}>
-          <div className="reference-frame" dangerouslySetInnerHTML={{ __html: section.html }} />
-        </section>
-      ))}
+      {sections.map((section) => <ReferenceSection key={section.id} section={section} />)}
+      <TeamRecognition />
+      <ReferenceSection section={appendix} />
     </div>
   );
 }

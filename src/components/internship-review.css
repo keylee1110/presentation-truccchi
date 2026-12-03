@@ -128,7 +128,7 @@
   .review-reveal, .review-card::after, .reference-artboard a:not(.walkthrough-trigger) { transition: none !important; }
 }
 
-@media (max-width: 767px) {
+@media screen and (max-width: 767px) {
   .gap-dashboard, .next-studio { position: static; transform: none; align-self: center; width: 100%; max-width: 420px; height: auto; margin-top: 20px; }
   .alert-workflow { margin: 24px 0 16px; font-size: clamp(24px, 5vw, 32px); }
   .reference-artboard::before, .reference-artboard::after { height: 56px; }
@@ -190,14 +190,14 @@
   .walkthrough-trigger:hover > span:first-child { transform: scale(1.1); }
 }
 .walkthrough-trigger:active { transform: translateY(0) scale(.98); }
-@media (max-width: 767px) {
+@media screen and (max-width: 767px) {
   .walkthrough-trigger { position: relative; top: auto; right: auto; align-self: flex-start; margin-top: 20px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .walkthrough-trigger, .walkthrough-trigger::before, .walkthrough-trigger > span:first-child { transition: none; }
 }
 
-@media (max-width: 767px) {
+@media screen and (max-width: 767px) {
   #next .reference-artboard > .next-learnings,
   #next .reference-artboard > .next-closing { padding: 22px !important; margin-top: 24px; }
   #next .next-closing > span[aria-hidden] { display: none !important; }
@@ -208,11 +208,11 @@
 .experience-equation > div { min-width: 0; }
 .experience-operator { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #fff; color: #a98be0; box-shadow: 0 6px 17px #6e3c6e33; }
 .experience-operator svg { display: block; }
-@media (max-width: 767px) {
+@media screen and (max-width: 767px) {
   .experience-equation { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .experience-operator { justify-self: center; }
 }
 
-@media (max-width: 767px) {
+@media screen and (max-width: 767px) {
   #next .reference-artboard > .next-studio { display: block !important; margin-block: 28px 8px; }
 }

@@ -24,8 +24,41 @@
 .opportunity-schedule { color: inherit; text-align: center; }
 .opportunity-schedule-button:focus-visible { outline: 3px solid #1f7f9c; outline-offset: 4px; }
 
+.numbers-documentation {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 20px 8px 8px;
+  border-radius: 999px;
+  background: #2b1f33;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.25;
+  box-shadow: 0 12px 26px #2b1f3340;
+}
+.numbers-documentation-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f06a9e, #a98be0, #4fc1db);
+}
+.numbers-documentation:focus-visible { outline: 3px solid #1f7f9c; outline-offset: 4px; }
+
 @media (min-width: 768px) {
-  .reference-results .opportunity-schedule-button { right: 64px; }
+  .reference-results .opportunity-schedule-button,
+  .reference-appendix-numbers .numbers-documentation { right: 64px; }
+}
+
+@media screen {
+  .reference-appendix-numbers::before {
+    content: "";
+    display: block;
+    height: 96px;
+    background: linear-gradient(#080709, #605166 42%, #dfd5e0 80%, #fcf6f9);
+  }
 }
 
 /* Let the closing banner's shadow fade across the shared cream seam. */
@@ -36,7 +69,7 @@
 }
 
 /* The two updated slides retain their artboard layout on desktop. */
-@media (max-width: 767px) {
+@media screen and (max-width: 767px) {
   .reference-overview .overview-copy { order: 0; }
   #overview .overview-brands {
     flex-wrap: wrap;
@@ -86,7 +119,6 @@
     padding: 20px !important;
     min-height: 110px;
   }
-  .reference-gap .dashboard-source { font-size: 13px !important; line-height: 1.6; }
 
   .reference-results .opportunity-schedule-button { align-self: flex-end; margin-top: 12px; }
   #results .opportunity-panels,
@@ -125,6 +157,19 @@
   .reference-next .playbook-outcome { padding: 14px; }
   .reference-next .playbook-closing { order: 1; padding: 18px !important; }
   .reference-next .playbook-closing p { white-space: normal !important; }
+
+  .reference-appendix-numbers .reference-artboard { gap: 14px; }
+  .reference-appendix-numbers .reference-artboard > :is(h2, p) { position: static !important; }
+  .reference-appendix-numbers .numbers-documentation { align-self: flex-end; max-width: 100%; margin-top: 0; }
+  .reference-appendix-numbers :is(.numbers-scope, .numbers-comparison, .numbers-metrics) { padding: 14px 18px !important; }
+  .reference-appendix-numbers :is(.numbers-scope, .numbers-metrics) > div {
+    display: grid !important;
+    grid-template-columns: 1fr;
+    gap: 4px !important;
+    padding-block: 10px;
+  }
+  .reference-appendix-numbers .numbers-comparison { gap: 12px; }
+  .reference-appendix-numbers .numbers-metrics > div > p:last-child { text-align: left !important; }
 }
 
 @media (prefers-reduced-motion: reduce) {
