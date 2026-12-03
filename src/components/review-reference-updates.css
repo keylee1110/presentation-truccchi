@@ -1,0 +1,126 @@
+.reference-overview .bub{position:absolute;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 30% 27%, rgba(255,255,255,0.95) 0 5%, rgba(255,255,255,0) 17%),radial-gradient(circle at 68% 74%, rgba(255,255,255,0.55) 0 3%, rgba(255,255,255,0) 12%),radial-gradient(circle at 50% 50%, rgba(255,255,255,0.06) 0 56%, rgba(250,190,222,0.5) 70%, rgba(196,176,255,0.5) 82%, rgba(150,226,244,0.7) 93%, rgba(255,255,255,0.95) 100%);box-shadow:0 14px 30px rgba(140,80,140,0.14), inset 0 0 12px rgba(255,255,255,0.5);backdrop-filter:blur(1.5px);-webkit-backdrop-filter:blur(1.5px);animation:overview-bubble-float 7s ease-in-out infinite}
+@keyframes overview-bubble-float{0%,100%{translate:0 0}50%{translate:0 -10px}}
+
+.dashboard-connectors { color: #e86fa3; }
+.dashboard-connector-glint { display: none; }
+
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .dashboard-connectors.in-view .dashboard-connector-glint {
+    display: inline;
+    color: #fff5fc;
+    --connector-width: 4;
+    stroke-dasharray: 11 120;
+    stroke-dashoffset: -102;
+    animation: dashboard-connector-glint 4.8s linear var(--connector-delay) infinite;
+  }
+}
+
+/* Reference paths run from the arrowheads to the dashboard markers. */
+@keyframes dashboard-connector-glint {
+  0% { stroke-dashoffset: -102; }
+  36%, 100% { stroke-dashoffset: 13; }
+}
+
+.opportunity-schedule { color: inherit; text-align: center; }
+
+/* Let the closing banner's shadow fade across the shared cream seam. */
+.reference-results { z-index: 1; }
+.reference-results .reference-artboard { overflow: visible !important; }
+.reference-results .opportunity-closing {
+  box-shadow: 0 12px 28px rgba(14, 13, 18, .2) !important;
+}
+
+/* The two updated slides retain their artboard layout on desktop. */
+@media (max-width: 767px) {
+  .reference-overview .overview-copy { order: 0; }
+  #overview .overview-brands {
+    flex-wrap: wrap;
+    justify-content: center !important;
+    gap: 22px 26px;
+    padding: 20px !important;
+  }
+  .reference-overview .overview-brands img { max-width: 120px; object-fit: contain; }
+  .reference-overview .overview-campaigns { gap: 18px; }
+  .reference-overview .overview-campaigns > div[style*="padding-right"] { padding-right: 0 !important; gap: 16px; }
+  .reference-overview .overview-campaign-types {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+  .reference-overview .overview-campaign-types > div {
+    padding: 16px 8px !important;
+    min-height: 100px !important;
+    text-align: center;
+  }
+  .reference-overview .overview-campaign-types > div:last-child { grid-column: 1 / -1; }
+  .reference-overview .overview-roles { gap: 18px !important; }
+  .reference-overview .overview-reference-phone { object-fit: contain; }
+
+  .reference-gap .reference-artboard { gap: 22px; }
+  .reference-gap .reference-artboard > h2,
+  .reference-gap .reference-artboard > p,
+  .reference-gap .dashboard-reference-image {
+    position: relative !important;
+    inset: auto !important;
+    margin: 0 !important;
+  }
+  .reference-gap .dashboard-reference-image {
+    display: block;
+    width: 100% !important;
+    height: auto !important;
+    border: 6px solid #0b0b0e;
+    border-radius: 10px !important;
+    box-shadow: 0 12px 26px #3c285026;
+  }
+  .reference-gap .dashboard-metric { padding-block: 4px; }
+  .reference-gap .dashboard-metric p { overflow-wrap: normal; }
+  .reference-gap .dashboard-history-title { font-size: 19px !important; line-height: 1.4; }
+  #gap .dashboard-history-card,
+  #gap .dashboard-metric-gpm {
+    margin-left: 0 !important;
+    padding: 20px !important;
+    min-height: 110px;
+  }
+  .reference-gap .dashboard-source { font-size: 13px !important; line-height: 1.6; }
+
+  #results .opportunity-panels,
+  #results .opportunity-inputs,
+  #results .opportunity-case-flow { flex-direction: column; align-items: stretch !important; }
+  #results .opportunity-contribution-list { gap: 16px; }
+  #results .opportunity-contribution-list p { font-size: 20px !important; }
+  #results .opportunity-contribution-list p:first-child { font-size: 24px !important; }
+  #results .opportunity-contribution > p:nth-child(2),
+  #results .opportunity-portfolio > p:nth-child(2) { font-size: 30px !important; }
+  #results .opportunity-inputs > a,
+  #results .opportunity-inputs > div,
+  #results .opportunity-formula { min-height: 72px; font-size: 23px !important; text-align: center; }
+  #results .opportunity-inputs > a { flex: 1 1 auto !important; padding: 14px; }
+  #results .opportunity-inputs > span { align-self: center; line-height: 1; }
+  #results .opportunity-case-flow { display: grid !important; gap: 0; }
+  #results .opportunity-case-flow > span { justify-self: center; margin: -8px 0 !important; rotate: 90deg; }
+  #results .opportunity-closing { min-height: 58px; padding: 16px; text-align: center; }
+  #results .opportunity-closing p { font-size: 19px !important; }
+
+  .reference-next .reference-artboard { gap: 14px; }
+  .reference-next .reference-artboard > h2,
+  .reference-next .playbook-intro,
+  .reference-next .playbook-priority-heading { position: static !important; }
+  .reference-next .playbook-intro { font-size: 19px !important; }
+  .reference-next .playbook-priority-heading { margin-top: 8px !important; }
+  .reference-next .playbook-priority { flex-wrap: wrap; padding: 16px !important; }
+  .reference-next .playbook-priority > div > p:first-child { font-size: 21px !important; }
+  .reference-next .playbook-learnings,
+  .reference-next .playbook-panel { padding: 18px !important; }
+  .reference-next .playbook-learnings { gap: 14px; }
+  .reference-next .playbook-chapters { flex: 0 1 auto !important; gap: 10px !important; }
+  .reference-next .playbook-chapter { flex: 0 1 auto !important; align-items: flex-start !important; gap: 8px !important; padding: 12px !important; }
+  .reference-next .playbook-chapter > span { width: 30px !important; font-size: 20px !important; }
+  .reference-next .playbook-chapter > div > div { flex-wrap: wrap; gap: 3px 12px; }
+  .reference-next .playbook-outcome { padding: 14px; }
+  .reference-next .playbook-closing { order: 1; padding: 18px !important; }
+  .reference-next .playbook-closing p { white-space: normal !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reference-overview .bub { animation: none; }
+}

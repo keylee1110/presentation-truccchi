@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import sections from "@/data/review-sections.json";
 import "./internship-review.css";
+import "./review-reference-updates.css";
 
 /** Trusted, static artboard markup from the supplied local design export. */
 export default function InternshipReview() {
@@ -35,14 +36,17 @@ export default function InternshipReview() {
     observer.observe(element);
 
     const studio = element.querySelector(".next-studio");
+    const dashboardConnectors = element.querySelector(".dashboard-connectors");
     const phone = element.querySelector<HTMLVideoElement>(".overview-phone-video");
     const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
     let studioVisible = false;
+    let dashboardVisible = false;
     let phoneVisible = false;
     let disposed = false;
     const syncMedia = () => {
       const canAnimate = !document.hidden && !motionPreference.matches;
       studio?.classList.toggle("in-view", studioVisible && canAnimate);
+      dashboardConnectors?.classList.toggle("in-view", dashboardVisible && canAnimate);
       if (!phone) return;
       if (phoneVisible && canAnimate) {
         void phone.play().then(() => {
@@ -54,11 +58,13 @@ export default function InternshipReview() {
     const mediaObserver = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.target === studio) studioVisible = entry.isIntersecting;
+        else if (entry.target === dashboardConnectors) dashboardVisible = entry.isIntersecting;
         else phoneVisible = entry.isIntersecting;
       });
       syncMedia();
     });
     if (studio) mediaObserver.observe(studio);
+    if (dashboardConnectors) mediaObserver.observe(dashboardConnectors);
     if (phone?.parentElement?.parentElement) mediaObserver.observe(phone.parentElement.parentElement);
     document.addEventListener("visibilitychange", syncMedia);
     const revealObserver = new IntersectionObserver((entries) => {
