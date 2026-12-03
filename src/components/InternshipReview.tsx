@@ -127,7 +127,7 @@ export default function InternshipReview() {
             <button type="button" onClick={closeVideo} className="walkthrough-close" aria-label="Close video">×</button>
           </header>
           {videoOpen && <iframe className="walkthrough-player"
-            src="https://www.youtube-nocookie.com/embed/u7ZhWZ0yJIQ?autoplay=1&rel=0&playsinline=1"
+            src="https://www.youtube-nocookie.com/embed/N0cc5522ryc?autoplay=1&rel=0&playsinline=1"
             title="Product performance tracker walkthrough"
             allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
             referrerPolicy="strict-origin-when-cross-origin" allowFullScreen />}
